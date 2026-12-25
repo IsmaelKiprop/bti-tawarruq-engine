@@ -30,6 +30,7 @@ from tawarruq.api.routes_controls import router as controls_router
 from tawarruq.api.routes_desk import router as desk_router
 from tawarruq.api.routes_sacco import router as sacco_router
 from tawarruq.api.routes_sedania import router as sedania_router
+from tawarruq.api.routes_bti_rasul import router as bti_rasul_router
 from tawarruq.config import get_settings
 from tawarruq.database import SessionLocal, init_db
 from tawarruq.schemas import HealthRead
@@ -108,13 +109,24 @@ async def lifespan(app: FastAPI):
         db.close()
 
     task = None
+    posting_task = None
     if settings.amanah_enabled:
         worker = AmanahWorker()
         task = asyncio.create_task(worker.run_forever())
+    if settings.product_enabled("sedania"):
+        from tawarruq.services.rasul_posting_worker import run_posting_worker
+        posting_task = asyncio.create_task(run_posting_worker())
 
     logger.info("Buruuj Tawarruq Engine started (v%s)", __version__)
 
     yield
+
+    if posting_task:
+        posting_task.cancel()
+        try:
+            await posting_task
+        except asyncio.CancelledError:
+            pass
 
     if task:
         task.cancel()
@@ -273,6 +285,7 @@ def create_app() -> FastAPI:
         app.include_router(sacco_router, prefix=settings.api_prefix)
     if settings.product_enabled("sedania"):
         app.include_router(sedania_router, prefix=settings.api_prefix)
+        app.include_router(bti_rasul_router, prefix=settings.api_prefix)
     if settings.product_enabled("kenya"):
         app.include_router(kenya_router, prefix=settings.api_prefix)
         app.include_router(callbacks_router, prefix=settings.api_prefix)

@@ -50,6 +50,14 @@ export interface NavSection {
 
 export const NAV_SECTIONS: NavSection[] = [
   {
+    id: "bti-rasul",
+    label: "Buruuj Tawarruq",
+    items: [
+      { to: "/bti-rasul", label: "Rasul financing and deposits", Icon: IconApplications,
+        hint: "Record the Rasul trade and settlement steps", anyPermissions: ["write_ops", "write_bti_ops"] },
+    ],
+  },
+  {
     id: "overview",
     label: "Overview",
     items: [

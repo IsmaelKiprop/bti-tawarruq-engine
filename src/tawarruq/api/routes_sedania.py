@@ -201,6 +201,12 @@ def settle_sedania_financing(
     summary="As-Sidq Trading Callback API (platform → Buruuj)",
 )
 def sedania_trading_callback(payload: dict[str, Any] = Body(...), db: Session = Depends(get_db)) -> dict:
+    from tawarruq.services.bti_rasul_service import receive_rasul_callback
+
+    facility = receive_rasul_callback(db, payload)
+    if facility:
+        db.commit()
+        return {"ok": True, "ref_no": facility.as_sidq_ref, "facility_id": facility.id}
     execution = apply_as_sidq_callback(db, payload)
     db.commit()
     return {"ok": True, "ref_no": execution.as_sidq_ref_no, "status": execution.status}

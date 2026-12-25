@@ -26,6 +26,7 @@ def get_db() -> Generator[Session, None, None]:
 
 def init_db() -> None:
     from tawarruq import models  # noqa: F401
+    from tawarruq.models import bti_rasul  # noqa: F401
     from tawarruq.services.shariah_ledger_service import register_append_only_guards
 
     Base.metadata.create_all(bind=engine)
@@ -44,12 +45,30 @@ def init_db() -> None:
     _ensure_mobile_push_token_column()
     _ensure_control_schema()
     _ensure_sedania_financing_columns()
+    _ensure_rasul_maturity_column()
     _ensure_institution_kyc_columns()
     _ensure_api_key_reveal_column()
     _ensure_platform_settings_table()
     _ensure_provider_rates_table()
     _ensure_provider_book_and_smtp()
     register_append_only_guards()
+
+
+def _ensure_rasul_maturity_column() -> None:
+    from sqlalchemy import inspect, text
+
+    columns = {c["name"] for c in inspect(engine).get_columns("buruuj_rasul_facilities")}
+    if "maturity_date" not in columns:
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE buruuj_rasul_facilities ADD COLUMN maturity_date DATE"))
+    for name in ("sedania_fee_bps", "buruuj_fee_bps"):
+        if name not in columns:
+            with engine.begin() as conn:
+                conn.execute(text(f"ALTER TABLE buruuj_rasul_facilities ADD COLUMN {name} INTEGER DEFAULT 0 NOT NULL"))
+    posting_columns = {c["name"] for c in inspect(engine).get_columns("rasul_postings")}
+    if "notified_at" not in posting_columns:
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE rasul_postings ADD COLUMN notified_at TIMESTAMP"))
 
 
 def _ensure_api_key_role_column() -> None:

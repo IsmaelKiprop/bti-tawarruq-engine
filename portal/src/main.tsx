@@ -21,6 +21,7 @@ import { DeskCaseListPage } from "./pages/DeskCaseListPage";
 import { OriginationDeskPage } from "./pages/OriginationDeskPage";
 import { RepaymentsPage } from "./pages/RepaymentsPage";
 import { SedaniaFinancingPage } from "./pages/SedaniaFinancingPage";
+import { BuruujRasulPage } from "./pages/BuruujRasulPage";
 import { ShariahCompliancePage } from "./pages/ShariahCompliancePage";
 import { TransactionDetailPage } from "./pages/TransactionPages";
 import { TransactionsListPage } from "./pages/TransactionsListPage";
@@ -100,6 +101,7 @@ createRoot(document.getElementById("root")!).render(
               <Route element={<RequireAnyPermission permissions={["write_ops", "write_bti_ops"]} />}>
                 <Route path="malaysia" element={<MalaysiaManualBridgePage />} />
                 <Route path="sedania" element={<SedaniaFinancingPage />} />
+                <Route path="bti-rasul" element={<BuruujRasulPage />} />
               </Route>
               <Route element={<RequirePermission permission="write_ops" />}>
                 <Route path="customers" element={<CustomersPage />} />

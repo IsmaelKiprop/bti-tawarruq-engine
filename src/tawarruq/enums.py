@@ -112,6 +112,7 @@ class WebhookEvent(StrEnum):
     CASA_CREDITED = "casa.credited"
     PHYSICAL_DELIVERY_ARRANGED = "physical_delivery.arranged"
     SEDANIA_FINANCING_COMPLETED = "sedania.financing.completed"
+    RASUL_POSTING_READY = "rasul.posting.ready"
 
 
 class AgencyStatus(StrEnum):
