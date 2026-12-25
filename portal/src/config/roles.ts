@@ -296,6 +296,7 @@ const TESTER_VISIBLE_PATHS = [
   "/origination",
   "/shariah",
   "/malaysia",
+  "/bti-rasul",
   // Sedania AS SIDQ track hidden temporarily while UAT credentials are pending.
 ] as const;
 

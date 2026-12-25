@@ -355,6 +355,10 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
     title: "New Application",
     description: "Pick a customer, set cost and profit, then lock the Murabaha offer",
   },
+  "/bti-rasul": {
+    title: "Rasul Financing and Deposits",
+    description: "Create facilities, review trade evidence and confirm settlement instructions",
+  },
   "/sedania": {
     title: "Sedania Financing",
     description: "AS SIDQ commodity Murabahah: SASC wakeel or Rasul, muqassah, CASA, or physical delivery",
